@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartik Bittan</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Inter, sans-serif; color: #111; overflow-x: hidden;
+    background-color: #e9e8e4;
+    background-image:
+      linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  h1, h2, .marquee { font-family: "Archivo Black", Impact, sans-serif; text-transform: uppercase; }
+  section { max-width: 800px; margin: auto; padding: 48px 20px; }
+
+  header { text-align: center; }
+  .top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+  h1 { font-size: clamp(34px, 9vw, 76px); margin-top: 16px; }
+  .stars { font-size: 30px; margin-top: 30px; }
+  .stars span { display: inline-block; animation: spin 5s linear infinite; margin: 0 4px; }
+
+  .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 30px; align-items: center; }
+  .orbit-box { height: 400px; display: grid; place-items: center; }
+  /* फ़ोटो गोल रास्ते पर घूमती है और सीधी रहती है */
+  .orbit { animation: orbit 5s linear infinite; }
+  .orbit img { display: block; height: 340px; max-width: 100%; object-fit: contain; }
+  h2 { font-size: 30px; margin: 22px 0 8px; }
+  .about h2:first-child { font-size: 54px; margin-top: 0; }
+  p { line-height: 1.7; }
+  .tag { display: inline-block; background: #111; color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+
+  .hero {
+    position: relative; height: 480px; background: #111; overflow: hidden;
+    clip-path: polygon(0 8%,12% 3%,25% 9%,40% 2%,55% 7%,70% 1%,85% 8%,100% 3%,100% 93%,86% 98%,72% 92%,58% 99%,43% 94%,28% 98%,14% 91%,0 96%);
+  }
+  .marquee { text-transform: none !important; position: absolute; top: 45%; display: flex; width: max-content; color: #fff; font-size: 80px; white-space: nowrap; animation: scroll 14s linear infinite; }
+  .marquee span { padding-right: 40px; }
+  .face {
+    position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%);
+    height: 85%; max-width: 90%; object-fit: contain; z-index: 1;
+    filter: drop-shadow(5px 0 0 #e51b23) drop-shadow(-5px 0 0 #e51b23) drop-shadow(0 -5px 0 #e51b23);
+  }
+
+  .contact { text-align: center; }
+  .tag { margin: 0 6px 8px 0; }
+  .line { font-weight: 600; margin-top: 8px; color: #e51b23; }
+  .about p { margin-bottom: 8px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+  .card { background: #fff; border: 2px solid #111; border-radius: 14px; padding: 16px; box-shadow: 5px 5px 0 #e51b23; transition: transform .2s; }
+  .card:hover { transform: translateY(-5px); }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  blockquote { margin-top: 32px; text-align: center; font-size: 22px; font-weight: 600; font-style: italic; }
+  .btn { display: inline-block; margin-top: 16px; padding: 14px 26px; background: #e51b23; color: #fff; text-decoration: none; border-radius: 40px; font-weight: 600; }
+
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(22px) rotate(0deg); }
+    to   { transform: rotate(360deg) translateX(22px) rotate(-360deg); }
+  }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 600px) {
+    .about { grid-template-columns: 1fr; }
+    .hero { height: 400px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <section>
+    <div class="top"><span>MY PROFILE</span><span>2026</span></div>
+    <h1>Kartik Bittan</h1>
+    <p class="line">Gamer • Dreamer • Free Fire Lover</p>
+    <div class="stars"><span>✷</span><span>✦</span><span>✚</span></div>
+  </section>
+</header>
+
+<section class="about">
+  <div class="orbit-box">
+    <div class="orbit"><img src="full.png" alt="full.png"></div>
+  </div>
+  <div>
+    <h2>Hello</h2>
+    <p>Hey, I'm <b>Kartik</b>! 👋 Games are my happy place and Free Fire is my favourite. I love the thrill of a new match, smart moves and that winning moment. Win or lose, I come back with a smile and play even better.</p>
+    <p>Age: 16</p>
+    <h2>Skills</h2>
+    <span class="tag">🔥 Free Fire Lover</span>
+    <span class="tag">🎮 Games Lover</span>
+  </div>
+</section>
+
+<div class="hero">
+  <div class="marquee" aria-hidden="true">
+    <span>@kartik_bittan_001 ✷</span>
+    <span>@kartik_bittan_001 ✷</span>
+  </div>
+  <img class="face" src="face.png" alt="face.png">
+</div>
+
+<section>
+  <h2>About My Vibe</h2>
+  <div class="cards">
+    <div class="card"><h3>⚡ Energy</h3><p>Always ready for the next challenge.</p></div>
+    <div class="card"><h3>🎯 Focus</h3><p>Stay calm, aim well and play smart.</p></div>
+    <div class="card"><h3>🤝 Team Spirit</h3><p>Games are more fun when the squad wins together.</p></div>
+    <div class="card"><h3>🚀 Mindset</h3><p>Every defeat is practice for the next victory.</p></div>
+  </div>
+  <blockquote>"Play with passion, win with respect."</blockquote>
+</section>
+
+<section class="contact">
+  <h2>Follow Me</h2>
+  <a class="btn" href="https://www.instagram.com/kartik_bittan_001/" target="_blank" rel="noopener">Instagram: @kartik_bittan_001</a>
+</section>
+
+</body>
+</html>
